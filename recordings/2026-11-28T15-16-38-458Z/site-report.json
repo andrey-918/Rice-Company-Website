@@ -1,0 +1,635 @@
+{
+  "url": "http://localhost:8443/",
+  "recordedAt": "2026-11-28T15:16:38.471Z",
+  "note": "Responsive browser emulation; physical device cutouts and browser chrome are not recorded.",
+  "profiles": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "languages": {
+        "ru": {
+          "capturedAt": "2026-11-28T15:16:42.824Z",
+          "title": "Figma Make App",
+          "url": "http://localhost:8443/",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "pageHeight": 4073,
+          "horizontalOverflow": false,
+          "headings": [
+            {
+              "level": "H1",
+              "text": "Кубанский риснапрямуюот производителя"
+            },
+            {
+              "level": "H2",
+              "text": "Производство в сердце аграрного региона"
+            },
+            {
+              "level": "H3",
+              "text": "Полный цикл"
+            },
+            {
+              "level": "H3",
+              "text": "Современное оборудование"
+            },
+            {
+              "level": "H3",
+              "text": "В центре агрокластера"
+            },
+            {
+              "level": "H3",
+              "text": "Контроль качества"
+            },
+            {
+              "level": "H2",
+              "text": "Рисовая продукция"
+            },
+            {
+              "level": "H3",
+              "text": "Рис шлифованный"
+            },
+            {
+              "level": "H3",
+              "text": "Рис шлифованный"
+            },
+            {
+              "level": "H3",
+              "text": "Рис дроблёный"
+            },
+            {
+              "level": "H2",
+              "text": "Документы подтверждают соответствие"
+            },
+            {
+              "level": "H2",
+              "text": "Кубанский рис для вашего бизнеса"
+            },
+            {
+              "level": "H2",
+              "text": "Ваш партнёр в стабильных поставках"
+            },
+            {
+              "level": "H3",
+              "text": "Оптовым покупателям"
+            },
+            {
+              "level": "H3",
+              "text": "Доставка и отгрузка"
+            },
+            {
+              "level": "H3",
+              "text": "Отдел продаж"
+            },
+            {
+              "level": "H3",
+              "text": "Реквизиты компании"
+            }
+          ],
+          "navigation": [
+            {
+              "text": "О компании",
+              "href": "#about"
+            },
+            {
+              "text": "Продукция",
+              "href": "#products"
+            },
+            {
+              "text": "Преимущества",
+              "href": "#advantages"
+            },
+            {
+              "text": "Контакты",
+              "href": "#contacts"
+            }
+          ],
+          "contacts": [
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            },
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            }
+          ],
+          "footerText": "Ваш партнёр в стабильных поставках\nОптовым покупателям\nМинимальная партия\nот 20 тонн\nФасовка\nмешки 25 / 50 кг, биг-бэги\nОплата\nбезналичный расчёт с НДС\nСотрудничество\nразовые и регулярные поставки\nДоставка и отгрузка\nСамовывоз со склада в Краснодарском крае\nАвтомобильные поставки по России\nОтгрузка: пн–пт, 08:00–17:00 (МСК)\nСроки и стоимость рассчитываем под ваш маршрут\nРассчитать доставку\nОтдел продаж\ninfo@zr-agro.ru\n\nПн–пт, 09:00–18:00 (МСК)\n\nРоссия, Краснодарский край,\nКрасноармейский район, станица Полтавская\n\nЗапросить предложение\nРеквизиты компании\n\nООО «Зерновые Решения»\n\nИНН / TIN: 1234567890\nКПП / KPP: 123456789\nОГРН / PSRN: 1234567890123\nЗапросить карточку предприятия\nЗЕРНОВЫЕ\nРЕШЕНИЯ\n\n© ООО «Зерновые Решения» 2026\n\nRU / ENRU"
+        },
+        "en": {
+          "capturedAt": "2026-11-28T15:16:58.341Z",
+          "title": "Figma Make App",
+          "url": "http://localhost:8443/",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "pageHeight": 4061,
+          "horizontalOverflow": false,
+          "headings": [
+            {
+              "level": "H1",
+              "text": "Kuban ricedirect fromthe manufacturer"
+            },
+            {
+              "level": "H2",
+              "text": "Production at the heart of an agricultural region"
+            },
+            {
+              "level": "H3",
+              "text": "Full production cycle"
+            },
+            {
+              "level": "H3",
+              "text": "Modern equipment"
+            },
+            {
+              "level": "H3",
+              "text": "Agricultural cluster"
+            },
+            {
+              "level": "H3",
+              "text": "Quality control"
+            },
+            {
+              "level": "H2",
+              "text": "Rice products"
+            },
+            {
+              "level": "H3",
+              "text": "Polished rice"
+            },
+            {
+              "level": "H3",
+              "text": "Polished rice"
+            },
+            {
+              "level": "H3",
+              "text": "Broken rice"
+            },
+            {
+              "level": "H2",
+              "text": "Documented quality and compliance"
+            },
+            {
+              "level": "H2",
+              "text": "Kuban rice for your business"
+            },
+            {
+              "level": "H2",
+              "text": "Your partner for reliable supplies"
+            },
+            {
+              "level": "H3",
+              "text": "Wholesale buyers"
+            },
+            {
+              "level": "H3",
+              "text": "Delivery & dispatch"
+            },
+            {
+              "level": "H3",
+              "text": "Sales team"
+            },
+            {
+              "level": "H3",
+              "text": "Company details"
+            }
+          ],
+          "navigation": [
+            {
+              "text": "About",
+              "href": "#about"
+            },
+            {
+              "text": "Products",
+              "href": "#products"
+            },
+            {
+              "text": "Advantages",
+              "href": "#advantages"
+            },
+            {
+              "text": "Contacts",
+              "href": "#contacts"
+            }
+          ],
+          "contacts": [
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            },
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            }
+          ],
+          "footerText": "Your partner for reliable supplies\nWholesale buyers\nMinimum order\nfrom 20 tonnes\nPackaging\n25 / 50 kg bags, bulk bags\nPayment\nbank transfer, VAT included\nPartnership\none-off and recurring orders\nDelivery & dispatch\nCollection from our Krasnodar region warehouse\nRoad freight throughout Russia\nDispatch: Mon–Fri, 08:00–17:00 (MSK)\nLead times and costs quoted for your route\nRequest delivery quote\nSales team\ninfo@zr-agro.ru\n\nMon–Fri, 09:00–18:00 (MSK)\n\nRussia, Krasnodar region,\nKrasnoarmeysky district, Poltavskaya stanitsa\n\nRequest a proposal\nCompany details\n\nООО «Зерновые Решения»\n\nИНН / TIN: 1234567890\nКПП / KPP: 123456789\nОГРН / PSRN: 1234567890123\nRequest company details\nЗЕРНОВЫЕ\nРЕШЕНИЯ\n\n© ООО «Зерновые Решения» 2026\n\nRU / ENEN"
+        }
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "video": "desktop.webm"
+    },
+    {
+      "device": "tablet",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "languages": {
+        "ru": {
+          "capturedAt": "2026-11-28T15:17:18.505Z",
+          "title": "Figma Make App",
+          "url": "http://localhost:8443/",
+          "viewport": {
+            "width": 820,
+            "height": 1180
+          },
+          "pageHeight": 5393,
+          "horizontalOverflow": false,
+          "headings": [
+            {
+              "level": "H1",
+              "text": "Кубанский риснапрямуюот производителя"
+            },
+            {
+              "level": "H2",
+              "text": "Производство в сердце аграрного региона"
+            },
+            {
+              "level": "H3",
+              "text": "Полный цикл"
+            },
+            {
+              "level": "H3",
+              "text": "Современное оборудование"
+            },
+            {
+              "level": "H3",
+              "text": "В центре агрокластера"
+            },
+            {
+              "level": "H3",
+              "text": "Контроль качества"
+            },
+            {
+              "level": "H2",
+              "text": "Рисовая продукция"
+            },
+            {
+              "level": "H3",
+              "text": "Рис шлифованный"
+            },
+            {
+              "level": "H3",
+              "text": "Рис шлифованный"
+            },
+            {
+              "level": "H3",
+              "text": "Рис дроблёный"
+            },
+            {
+              "level": "H2",
+              "text": "Документы подтверждают соответствие"
+            },
+            {
+              "level": "H2",
+              "text": "Кубанский рис для вашего бизнеса"
+            },
+            {
+              "level": "H2",
+              "text": "Ваш партнёр в стабильных поставках"
+            },
+            {
+              "level": "H3",
+              "text": "Оптовым покупателям"
+            },
+            {
+              "level": "H3",
+              "text": "Доставка и отгрузка"
+            },
+            {
+              "level": "H3",
+              "text": "Отдел продаж"
+            },
+            {
+              "level": "H3",
+              "text": "Реквизиты компании"
+            }
+          ],
+          "navigation": [],
+          "contacts": [
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            },
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            }
+          ],
+          "footerText": "Ваш партнёр в стабильных поставках\nОптовым покупателям\nМинимальная партия\nот 20 тонн\nФасовка\nмешки 25 / 50 кг, биг-бэги\nОплата\nбезналичный расчёт с НДС\nСотрудничество\nразовые и регулярные поставки\nДоставка и отгрузка\nСамовывоз со склада в Краснодарском крае\nАвтомобильные поставки по России\nОтгрузка: пн–пт, 08:00–17:00 (МСК)\nСроки и стоимость рассчитываем под ваш маршрут\nРассчитать доставку\nОтдел продаж\ninfo@zr-agro.ru\n\nПн–пт, 09:00–18:00 (МСК)\n\nРоссия, Краснодарский край,\nКрасноармейский район, станица Полтавская\n\nЗапросить предложение\nРеквизиты компании\n\nООО «Зерновые Решения»\n\nИНН / TIN: 1234567890\nКПП / KPP: 123456789\nОГРН / PSRN: 1234567890123\nЗапросить карточку предприятия\nЗЕРНОВЫЕ\nРЕШЕНИЯ\n\n© ООО «Зерновые Решения» 2026\n\nRU / ENRU"
+        },
+        "en": {
+          "capturedAt": "2026-11-28T15:17:34.216Z",
+          "title": "Figma Make App",
+          "url": "http://localhost:8443/",
+          "viewport": {
+            "width": 820,
+            "height": 1180
+          },
+          "pageHeight": 5276,
+          "horizontalOverflow": false,
+          "headings": [
+            {
+              "level": "H1",
+              "text": "Kuban ricedirect fromthe manufacturer"
+            },
+            {
+              "level": "H2",
+              "text": "Production at the heart of an agricultural region"
+            },
+            {
+              "level": "H3",
+              "text": "Full production cycle"
+            },
+            {
+              "level": "H3",
+              "text": "Modern equipment"
+            },
+            {
+              "level": "H3",
+              "text": "Agricultural cluster"
+            },
+            {
+              "level": "H3",
+              "text": "Quality control"
+            },
+            {
+              "level": "H2",
+              "text": "Rice products"
+            },
+            {
+              "level": "H3",
+              "text": "Polished rice"
+            },
+            {
+              "level": "H3",
+              "text": "Polished rice"
+            },
+            {
+              "level": "H3",
+              "text": "Broken rice"
+            },
+            {
+              "level": "H2",
+              "text": "Documented quality and compliance"
+            },
+            {
+              "level": "H2",
+              "text": "Kuban rice for your business"
+            },
+            {
+              "level": "H2",
+              "text": "Your partner for reliable supplies"
+            },
+            {
+              "level": "H3",
+              "text": "Wholesale buyers"
+            },
+            {
+              "level": "H3",
+              "text": "Delivery & dispatch"
+            },
+            {
+              "level": "H3",
+              "text": "Sales team"
+            },
+            {
+              "level": "H3",
+              "text": "Company details"
+            }
+          ],
+          "navigation": [],
+          "contacts": [
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            },
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            }
+          ],
+          "footerText": "Your partner for reliable supplies\nWholesale buyers\nMinimum order\nfrom 20 tonnes\nPackaging\n25 / 50 kg bags, bulk bags\nPayment\nbank transfer, VAT included\nPartnership\none-off and recurring orders\nDelivery & dispatch\nCollection from our Krasnodar region warehouse\nRoad freight throughout Russia\nDispatch: Mon–Fri, 08:00–17:00 (MSK)\nLead times and costs quoted for your route\nRequest delivery quote\nSales team\ninfo@zr-agro.ru\n\nMon–Fri, 09:00–18:00 (MSK)\n\nRussia, Krasnodar region,\nKrasnoarmeysky district, Poltavskaya stanitsa\n\nRequest a proposal\nCompany details\n\nООО «Зерновые Решения»\n\nИНН / TIN: 1234567890\nКПП / KPP: 123456789\nОГРН / PSRN: 1234567890123\nRequest company details\nЗЕРНОВЫЕ\nРЕШЕНИЯ\n\n© ООО «Зерновые Решения» 2026\n\nRU / ENEN"
+        }
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "video": "tablet.webm"
+    },
+    {
+      "device": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "languages": {
+        "ru": {
+          "capturedAt": "2026-11-28T15:17:55.631Z",
+          "title": "Figma Make App",
+          "url": "http://localhost:8443/",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "pageHeight": 7729,
+          "horizontalOverflow": false,
+          "headings": [
+            {
+              "level": "H1",
+              "text": "Кубанский риснапрямуюот производителя"
+            },
+            {
+              "level": "H2",
+              "text": "Производство в сердце аграрного региона"
+            },
+            {
+              "level": "H3",
+              "text": "Полный цикл"
+            },
+            {
+              "level": "H3",
+              "text": "Современное оборудование"
+            },
+            {
+              "level": "H3",
+              "text": "В центре агрокластера"
+            },
+            {
+              "level": "H3",
+              "text": "Контроль качества"
+            },
+            {
+              "level": "H2",
+              "text": "Рисовая продукция"
+            },
+            {
+              "level": "H3",
+              "text": "Рис шлифованный"
+            },
+            {
+              "level": "H3",
+              "text": "Рис шлифованный"
+            },
+            {
+              "level": "H3",
+              "text": "Рис дроблёный"
+            },
+            {
+              "level": "H2",
+              "text": "Документы подтверждают соответствие"
+            },
+            {
+              "level": "H2",
+              "text": "Кубанский рис для вашего бизнеса"
+            },
+            {
+              "level": "H2",
+              "text": "Ваш партнёр в стабильных поставках"
+            },
+            {
+              "level": "H3",
+              "text": "Оптовым покупателям"
+            },
+            {
+              "level": "H3",
+              "text": "Доставка и отгрузка"
+            },
+            {
+              "level": "H3",
+              "text": "Отдел продаж"
+            },
+            {
+              "level": "H3",
+              "text": "Реквизиты компании"
+            }
+          ],
+          "navigation": [],
+          "contacts": [
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            },
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            }
+          ],
+          "footerText": "Ваш партнёр в стабильных поставках\nОптовым покупателям\nМинимальная партия\nот 20 тонн\nФасовка\nмешки 25 / 50 кг, биг-бэги\nОплата\nбезналичный расчёт с НДС\nСотрудничество\nразовые и регулярные поставки\nДоставка и отгрузка\nСамовывоз со склада в Краснодарском крае\nАвтомобильные поставки по России\nОтгрузка: пн–пт, 08:00–17:00 (МСК)\nСроки и стоимость рассчитываем под ваш маршрут\nРассчитать доставку\nОтдел продаж\ninfo@zr-agro.ru\n\nПн–пт, 09:00–18:00 (МСК)\n\nРоссия, Краснодарский край,\nКрасноармейский район, станица Полтавская\n\nЗапросить предложение\nРеквизиты компании\n\nООО «Зерновые Решения»\n\nИНН / TIN: 1234567890\nКПП / KPP: 123456789\nОГРН / PSRN: 1234567890123\nЗапросить карточку предприятия\nЗЕРНОВЫЕ\nРЕШЕНИЯ\n\n© ООО «Зерновые Решения» 2026\n\nRU / ENRU"
+        },
+        "en": {
+          "capturedAt": "2026-11-28T15:18:21.466Z",
+          "title": "Figma Make App",
+          "url": "http://localhost:8443/",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "pageHeight": 7536,
+          "horizontalOverflow": false,
+          "headings": [
+            {
+              "level": "H1",
+              "text": "Kuban ricedirect fromthe manufacturer"
+            },
+            {
+              "level": "H2",
+              "text": "Production at the heart of an agricultural region"
+            },
+            {
+              "level": "H3",
+              "text": "Full production cycle"
+            },
+            {
+              "level": "H3",
+              "text": "Modern equipment"
+            },
+            {
+              "level": "H3",
+              "text": "Agricultural cluster"
+            },
+            {
+              "level": "H3",
+              "text": "Quality control"
+            },
+            {
+              "level": "H2",
+              "text": "Rice products"
+            },
+            {
+              "level": "H3",
+              "text": "Polished rice"
+            },
+            {
+              "level": "H3",
+              "text": "Polished rice"
+            },
+            {
+              "level": "H3",
+              "text": "Broken rice"
+            },
+            {
+              "level": "H2",
+              "text": "Documented quality and compliance"
+            },
+            {
+              "level": "H2",
+              "text": "Kuban rice for your business"
+            },
+            {
+              "level": "H2",
+              "text": "Your partner for reliable supplies"
+            },
+            {
+              "level": "H3",
+              "text": "Wholesale buyers"
+            },
+            {
+              "level": "H3",
+              "text": "Delivery & dispatch"
+            },
+            {
+              "level": "H3",
+              "text": "Sales team"
+            },
+            {
+              "level": "H3",
+              "text": "Company details"
+            }
+          ],
+          "navigation": [],
+          "contacts": [
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            },
+            {
+              "text": "info@zr-agro.ru",
+              "href": "mailto:info@zr-agro.ru"
+            }
+          ],
+          "footerText": "Your partner for reliable supplies\nWholesale buyers\nMinimum order\nfrom 20 tonnes\nPackaging\n25 / 50 kg bags, bulk bags\nPayment\nbank transfer, VAT included\nPartnership\none-off and recurring orders\nDelivery & dispatch\nCollection from our Krasnodar region warehouse\nRoad freight throughout Russia\nDispatch: Mon–Fri, 08:00–17:00 (MSK)\nLead times and costs quoted for your route\nRequest delivery quote\nSales team\ninfo@zr-agro.ru\n\nMon–Fri, 09:00–18:00 (MSK)\n\nRussia, Krasnodar region,\nKrasnoarmeysky district, Poltavskaya stanitsa\n\nRequest a proposal\nCompany details\n\nООО «Зерновые Решения»\n\nИНН / TIN: 1234567890\nКПП / KPP: 123456789\nОГРН / PSRN: 1234567890123\nRequest company details\nЗЕРНОВЫЕ\nРЕШЕНИЯ\n\n© ООО «Зерновые Решения» 2026\n\nRU / ENEN"
+        }
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "video": "phone.webm"
+    }
+  ]
+}

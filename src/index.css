@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --breakpoint-md: 50rem;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #e9dfc9;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-area-top::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 0;
+    height: env(safe-area-inset-top, 0px);
+    background-color: #e9dfc9;
+    content: '';
+    pointer-events: none;
+  }
+
+}
