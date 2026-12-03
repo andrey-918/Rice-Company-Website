@@ -51,6 +51,39 @@ async function scrollTour(page) {
   await page.waitForTimeout(1600);
 }
 
+async function showInteractions(page, mobile) {
+  const firstProduct = page.locator('#products article').first();
+  await firstProduct.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+
+  if (mobile) {
+    const cardToggle = firstProduct.locator('button[aria-expanded]');
+    await cardToggle.click();
+    await page.waitForTimeout(900);
+    await cardToggle.click();
+    await page.waitForTimeout(700);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    await page.waitForTimeout(900);
+    await page.locator('#top').getByRole('button', { name: /Обсудить условия|Discuss terms/ }).click();
+  } else {
+    await firstProduct.hover();
+    await page.waitForTimeout(1000);
+    await firstProduct.getByRole('button', { name: /Узнать цену|Get a quote/ }).click();
+  }
+  await page.locator('[role="dialog"]').waitFor({ state: 'visible' });
+  await page.waitForTimeout(1200);
+  await page.locator('[role="dialog"] button').first().click();
+  await page.waitForTimeout(500);
+
+  if (mobile) {
+    const menu = page.locator('header button[aria-expanded]');
+    await menu.click();
+    await page.waitForTimeout(1000);
+    await menu.click();
+    await page.waitForTimeout(600);
+  }
+}
+
 async function collectInfo(page) {
   return page.evaluate(() => {
     const visible = element => Boolean(element.getClientRects().length);
@@ -108,6 +141,7 @@ try {
       await page.waitForTimeout(2000);
       entry.languages.ru = await collectInfo(page);
       await page.screenshot({ path: path.join(output, `${profile.name}-ru.png`) });
+      await showInteractions(page, profile.mobile);
       await scrollTour(page);
 
       // The footer switch is available on all three layouts.
@@ -120,13 +154,7 @@ try {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
       await page.waitForTimeout(1800);
       await page.screenshot({ path: path.join(output, `${profile.name}-en.png`) });
-
-      if (profile.mobile) {
-        const menu = page.locator('header button[aria-expanded]');
-        await menu.click();
-        await page.waitForTimeout(1500);
-        await menu.click();
-      }
+      await showInteractions(page, profile.mobile);
       await scrollTour(page);
     } catch (error) {
       failed = true;
