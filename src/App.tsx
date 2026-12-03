@@ -303,7 +303,7 @@ export default function App() {
       <header className="safe-area-top sticky top-0 z-40 border-b border-[#333333]/10 bg-[#F4EBD9]">
         <div className="relative z-20 mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 md:h-24 md:gap-6 md:px-6 lg:px-14">
           <button type="button" onClick={scrollToTop} className="flex min-h-11 min-w-0 items-center text-left focus-visible:ring-2 focus-visible:ring-[#6A2C3E]" aria-label="Зерновые Решения — главная">
-            <img src="/images/logo-burgundy.png" alt="" className="h-10 w-24 object-contain sm:h-12 sm:w-28 md:h-16 md:w-36" />
+            <img src={`${import.meta.env.BASE_URL}/images/logo-burgundy.png`} alt="" className="h-10 w-24 object-contain sm:h-12 sm:w-28 md:h-16 md:w-36" />
           </button>
           <nav className="hidden items-center gap-0.5 rounded-full border border-[#6A2C3E]/15 bg-[#fffdf8]/70 p-1 shadow-sm backdrop-blur-md lg:flex" aria-label="Основная навигация">
             {nav.map(([id, label]) => <button type="button" key={id} onClick={() => scrollToSection(id)} aria-current={activeSection === id ? 'location' : undefined} className={`flex min-h-10 items-center whitespace-nowrap rounded-full px-2 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E] xl:px-3 xl:text-sm ${activeSection === id ? 'bg-white font-semibold text-[#6A2C3E] shadow-sm' : 'text-[#333333] hover:bg-[#F4EBD9]'}`}>{label}</button>)}
@@ -377,7 +377,7 @@ export default function App() {
 
       <main>
         <section id="top" className="relative isolate flex min-h-[650px] items-center bg-[#39423a] text-white lg:min-h-[690px]">
-          <Photo src="/images/rice-factory.png" alt="Современный рисоперерабатывающий комплекс на Кубани" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <Photo src={`${import.meta.env.BASE_URL}/images/rice-factory.png`} alt="Современный рисоперерабатывающий комплекс на Кубани" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#18251f]/85 via-[#18251f]/55 to-[#18251f]/10" />
           <div className="mx-auto w-full max-w-[1440px] px-6 pb-28 pt-20 lg:px-14">
             <div className="mb-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[#F3D899]"><span className="h-px w-8 bg-[#F3D899]" />{tr('Выращено на Кубани. Создано для бизнеса.', 'Grown in Kuban. Made for business.')}</div>
@@ -450,7 +450,7 @@ export default function App() {
         </motion.section>
 
         <motion.section id="documents" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.55 }} className="mx-auto grid max-w-[1440px] scroll-mt-24 gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-14 lg:py-28">
-          <div className="relative h-[420px] overflow-hidden rounded-xl bg-[#ded6c4]"><Photo src="/images/rice-factory.png" alt="Производственные и складские площади рисового завода" className="h-full w-full object-cover object-right" /><div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-sm bg-[#F4EBD9] px-5 py-3"><Icon name="shield" className="text-[#6A2C3E]" /><span className="text-sm">{tr('Прозрачность на каждом этапе', 'Transparency at every stage')}</span></div></div>
+          <div className="relative h-[420px] overflow-hidden rounded-xl bg-[#ded6c4]"><Photo src={`${import.meta.env.BASE_URL}/images/rice-factory.png`} alt="Производственные и складские площади рисового завода" className="h-full w-full object-cover object-right" /><div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-sm bg-[#F4EBD9] px-5 py-3"><Icon name="shield" className="text-[#6A2C3E]" /><span className="text-sm">{tr('Прозрачность на каждом этапе', 'Transparency at every stage')}</span></div></div>
           <div><p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#6A2C3E]">03 / {tr('Качество и доверие', 'Quality & trust')}</p><h2 className="text-4xl font-medium leading-[1.16] tracking-[-0.035em] lg:text-[44px]">{tr('Документы подтверждают соответствие', 'Documented quality and compliance')}</h2><p className="mt-5 text-sm leading-7 text-[#655f56]">{tr('Наша продукция соответствует требованиям отраслевых стандартов. Предоставляем сопроводительные документы на каждую партию.', 'Our products meet industry standards. Supporting documentation is available for every batch.')}</p>
             <div className="my-6 grid gap-2">{['ГОСТ 6292-93', 'ТУ 10.61.12-002', 'ТУ 10.61.12-003'].map(d => <button key={d} type="button" onClick={() => downloadDocument(d)} className="group flex min-h-14 items-center gap-3 rounded-lg border border-[#6A2C3E]/15 bg-[#fffdf8]/70 px-4 text-left transition hover:border-[#6A2C3E]/50 hover:bg-[#fffdf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]"><Icon name="file" className="h-5 w-5 text-[#6A2C3E]" /><span className="flex-1 text-sm font-medium">{d}</span><span className="text-xs text-[#655f56]">{tr('Демо-файл', 'Demo file')}</span><Icon name="arrow" className="h-4 w-4 text-[#6A2C3E] transition-transform group-hover:translate-x-1" /></button>)}</div>
             {docMessage && <p role="status" className="mt-3 text-sm text-[#6A2C3E]">{docMessage}</p>}
@@ -513,7 +513,7 @@ export default function App() {
           </div>
         </div>
         <div className="mx-auto grid max-w-[1328px] grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-12">
-          <button type="button" onClick={scrollToTop} className="col-span-2 flex items-center text-left md:col-span-1"><img src="/images/logo-cream.png" alt="Зерновые Решения" className="h-14 w-32 object-contain md:h-16 md:w-36" /></button>
+          <button type="button" onClick={scrollToTop} className="col-span-2 flex items-center text-left md:col-span-1"><img src={`${import.meta.env.BASE_URL}/images/logo-cream.png`} alt="Зерновые Решения" className="h-14 w-32 object-contain md:h-16 md:w-36" /></button>
           <div className="min-w-0 md:justify-self-center">
             <p className="text-xs leading-5 text-[#f1dde1]">© ООО «Зерновые Решения» 2026</p>
           <button type="button" onClick={() => { setPrivacyOpen(true); scrollToSection('privacy'); }} className="mt-1 inline-flex min-h-11 items-center text-xs text-[#F3D899] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Политика конфиденциальности', 'Privacy policy')}</button>
