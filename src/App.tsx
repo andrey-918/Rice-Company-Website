@@ -520,13 +520,13 @@ export default function App() {
           <button type="button" onClick={scrollToTop} className="col-span-2 flex items-center text-left md:col-span-1"><img src={`${import.meta.env.BASE_URL}/images/logo-cream.png`} alt="Зерновые Решения" className="h-14 w-32 object-contain md:h-16 md:w-36" /></button>
           <div className="min-w-0 md:justify-self-center">
             <p className="text-xs leading-5 text-[#f1dde1]">© ООО «Зерновые Решения» 2026</p>
-          <button type="button" onClick={() => { setPrivacyOpen(true); scrollToSection('privacy'); }} className="mt-1 inline-flex min-h-11 items-center text-xs text-[#F3D899] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Политика конфиденциальности', 'Privacy policy')}</button>
+          {/* <button type="button" onClick={() => { setPrivacyOpen(true); scrollToSection('privacy'); }} className="mt-1 inline-flex min-h-11 items-center text-xs text-[#F3D899] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Политика конфиденциальности', 'Privacy policy')}</button> */}
           </div>
           <button onClick={() => changeLanguage(!english)} className="min-h-11 whitespace-nowrap text-xs focus-visible:ring-2 focus-visible:ring-[#F3D899]" aria-label="Сменить язык">RU / EN<span className="ml-3 text-[#F3D899]">{english ? 'EN' : 'RU'}</span></button>
         </div>
         <details id="privacy" open={privacyOpen} onToggle={event => setPrivacyOpen(event.currentTarget.open)} className="mx-auto mt-8 max-w-[1328px] border-t border-white/15 pt-5 text-sm text-[#f1dde1]">
           <summary className="min-h-11 cursor-pointer font-medium text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Политика конфиденциальности', 'Privacy policy')}</summary>
-          <p className="max-w-3xl pb-3 text-xs leading-5">{tr('Демонстрационный текст для макета. Данные из формы сохраняются только в этом браузере и не отправляются на сервер. Перед публикацией замените этот текст утверждённой политикой компании.', 'Placeholder policy for this prototype. Form data is saved only in this browser and is not sent to a server. Replace this with the company-approved policy before launch.')}</p>
+          <p className="max-w-3xl pb-3 text-xs leading-5">{tr('Демонстрационный текст для макета. Данные из формы сохраняются только в этом браузере и не отправляются на сервер. Перед публикацией необходимо заменить этот текст утверждённой политикой компании.', 'Placeholder policy for this prototype. Form data is saved only in this browser and is not sent to a server. Replace this with the company-approved policy before production.')}</p>
         </details>
       </footer>
       <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
