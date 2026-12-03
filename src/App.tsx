@@ -38,9 +38,9 @@ function Photo({ src, alt, className = '' }: { src: string; alt: string; classNa
 }
 
 const products = [
-  { name: 'Рис шлифованный', type: 'Первый сорт', note: 'Универсальный выбор для вашего бизнеса', image: 'photo-1586201375761-83865001e31c', tag: 'Хит продаж' },
-  { name: 'Рис шлифованный', type: 'Второй сорт', note: 'Оптимальное соотношение цены и качества', image: 'photo-1536304993881-ff6e9eefa2a6', tag: 'Для переработки' },
-  { name: 'Рис дроблёный', type: 'Пищевой', note: 'Для пищевых производств и ингредиентов', image: 'photo-1516684732162-798a0062be99', tag: 'Промышленность' },
+  { name: 'Рис шлифованный', type: 'Первый сорт', note: 'Универсальный выбор для вашего бизнеса', image: 'rice1.jpeg', tag: 'Хит продаж' },
+  { name: 'Рис шлифованный', type: 'Второй сорт', note: 'Оптимальное соотношение цены и качества', image: 'rice2.jpeg', tag: 'Для переработки' },
+  { name: 'Рис дроблёный', type: 'Пищевой', note: 'Для пищевых производств и ингредиентов', image: 'rice3.jpeg', tag: 'Промышленность' },
 ];
 type RiceProduct = (typeof products)[number];
 type Translate = (ru: string, en: string) => string;
@@ -100,7 +100,7 @@ function ProductCard({
   return (
     <article className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/40 bg-[#49362b] transition duration-300 lg:hover:-translate-y-1 lg:hover:shadow-[0_18px_40px_rgba(51,35,20,0.2)] md:aspect-[4/3]">
       <Photo
-        src={`https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=800&q=85`}
+        src={`${import.meta.env.BASE_URL}/images/${product.image}`}
         alt={title}
         className="absolute inset-0 h-full w-full object-cover transition duration-700 lg:group-hover:scale-105"
       />
