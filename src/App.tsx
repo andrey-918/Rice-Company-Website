@@ -46,7 +46,8 @@ type RiceProduct = (typeof products)[number];
 type Translate = (ru: string, en: string) => string;
 
 function isEnglishPath(pathname: string) {
-  return pathname.replace(/\/+$/, '') === '/en';
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  return pathname.replace(/\/+$/, '') === `${base}/en`;
 }
 
 const features: { icon: IconName; title: string; text: string }[] = [
@@ -199,7 +200,10 @@ export default function App() {
   const tr = (ru: string, en: string) => english ? en : ru;
   const changeLanguage = (nextEnglish: boolean) => {
     setEnglish(nextEnglish);
-    const nextPath = nextEnglish ? '/en' : '/';
+    
+    const base = import.meta.env.BASE_URL;
+    const nextPath = nextEnglish ? `${base}en` : base;
+    
     const nextUrl = `${nextPath}${window.location.search}`;
     if (window.location.pathname !== nextPath || window.location.hash) {
       window.history.pushState(null, '', nextUrl);
