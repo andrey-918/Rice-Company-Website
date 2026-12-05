@@ -88,18 +88,31 @@ function ProductCard({
   onQuote: (product: string) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [hoverDismissed, setHoverDismissed] = useState(false);
+  const showDetails = expanded || (hovered && !hoverDismissed);
   const title = english ? index === 2 ? 'Broken rice' : 'Polished rice' : product.name;
   const grade = english ? ['Grade one', 'Grade two', 'Food grade'][index] : product.type;
   const note = english
     ? ['A versatile choice for your business', 'A balance of value and quality', 'For food production and ingredients'][index]
     : product.note;
   const tag = english ? ['Bestseller', 'For processing', 'Industrial'][index] : product.tag;
-  const disclosure = expanded
+  const disclosure = showDetails
     ? 'grid-rows-[1fr] translate-y-0 opacity-100'
-    : 'grid-rows-[0fr] translate-y-2 opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:grid-rows-[1fr] lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100';
+    : 'grid-rows-[0fr] translate-y-2 opacity-0';
 
   return (
-    <article className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/40 bg-[#49362b] transition duration-300 lg:hover:-translate-y-1 lg:hover:shadow-[0_18px_40px_rgba(51,35,20,0.2)] md:aspect-[4/3]">
+    <article
+      onMouseEnter={() => {
+        setHovered(true);
+        setHoverDismissed(false);
+      }}
+      onMouseLeave={() => {
+        setHovered(false);
+        setHoverDismissed(false);
+      }}
+      className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/40 bg-[#49362b] transition duration-300 lg:hover:-translate-y-1 lg:hover:shadow-[0_18px_40px_rgba(51,35,20,0.2)] md:aspect-[4/3]"
+    >
       <Photo
         src={`${import.meta.env.BASE_URL}/images/${product.image}`}
         alt={title}
@@ -108,16 +121,23 @@ function ProductCard({
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/5" />
       <button
         type="button"
-        onClick={() => setExpanded(value => !value)}
-        aria-expanded={expanded}
+        onClick={() => {
+          if (expanded) {
+            setExpanded(false);
+            if (hovered) setHoverDismissed(true);
+          } else {
+            setExpanded(true);
+          }
+        }}
+        aria-expanded={showDetails}
         aria-label={`${tr(expanded ? 'Скрыть подробности:' : 'Показать подробности:', expanded ? 'Hide details for' : 'Show details for')} ${title}`}
         className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F3D899]"
       />
-      <span className={`pointer-events-none absolute right-0 top-0 z-20 rounded-bl-[28px] bg-[#F3D899] px-4 pb-3 pt-2 text-[10px] font-bold uppercase tracking-wide text-[#333] transition-opacity sm:px-5 sm:text-xs ${expanded ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100'}`}>
+      <span className={`pointer-events-none absolute right-0 top-0 z-20 rounded-bl-[28px] bg-[#F3D899] px-4 pb-3 pt-2 text-[10px] font-bold uppercase tracking-wide text-[#333] transition-opacity sm:px-5 sm:text-xs ${showDetails ? 'opacity-100' : 'opacity-0'}`}>
         {tr('ЦЕНА', 'PRICE')}
       </span>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 text-white sm:p-5">
-        <span className={`mb-2 inline-flex rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-medium backdrop-blur-sm transition-opacity sm:text-xs ${expanded ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100'}`}>{tag}</span>
+        <span className={`mb-2 inline-flex rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-medium backdrop-blur-sm transition-opacity sm:text-xs ${showDetails ? 'opacity-100' : 'opacity-0'}`}>{tag}</span>
         <h3 className="text-lg font-medium leading-tight tracking-[-0.03em] sm:text-2xl">{title}</h3>
         <div className={`grid transition-all duration-300 ${disclosure}`}>
           <div className="overflow-hidden">
