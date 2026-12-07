@@ -20,5 +20,5 @@ logs/
 /.plugins/
 /.opencode-skills/
 .DS_Store
-/recordings/
-/scripts/
+recordings/
+scripts/
