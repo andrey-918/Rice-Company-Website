@@ -588,7 +588,10 @@ export default function App() {
               <h3 className="mb-2 text-sm font-semibold text-[#F3D899]">ООО «Джорджия»</h3>
               <p className="mb-1 text-xs font-medium uppercase tracking-wide text-[#F3D899]">{tr('Дилер по РФ', 'Distributor across Russia')}</p>
               <p className="text-sm leading-6 text-[#f1dde1]">{tr('Ваш надёжный поставщик рисовой крупы напрямую от производителя', 'Your reliable supplier of rice groats directly from the manufacturer')}</p>
-              <p className="mt-3 text-sm leading-6 text-[#f1dde1]">{tr('Адрес:', 'Address:')} 129594, г. Москва, ул. 2-я Марьиной Рощи, д. 2А.</p>
+              <div>
+                <p className="mt-3 text-sm leading-6 text-[#f1dde1]">{tr('Адрес:', 'Address:')} 129594, г. Москва,</p>
+                <dd className="break-words">ул. 2-я Марьиной Рощи, д. 2А.</dd>
+              </div>
               <div className="mt-3">
                 <p className="text-sm leading-6 text-[#f1dde1]">{tr('Телефоны:', 'Phone numbers:')}</p>
                 <div className="flex flex-col items-start">
