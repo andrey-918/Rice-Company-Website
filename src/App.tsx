@@ -54,6 +54,14 @@ function FactoryGallery({ english, tr }: { english: boolean; tr: Translate }) {
   const [direction, setDirection] = useState(1);
   const image = factoryImages[activeIndex];
 
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setDirection(1);
+      setActiveIndex(index => (index + 1) % factoryImages.length);
+    }, 5000);
+    return () => window.clearTimeout(timeout);
+  }, [activeIndex]);
+
   function showImage(step: number) {
     setDirection(step);
     setActiveIndex(index => (index + step + factoryImages.length) % factoryImages.length);
