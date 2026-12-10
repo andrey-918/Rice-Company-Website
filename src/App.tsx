@@ -631,7 +631,7 @@ export default function App() {
                     { label: '+7(495)640-86-37', href: 'tel:+74956408637' },
                     { label: '+7(495)640-86-38', href: 'tel:+74956408638' },
                   ].map(phone => (
-                    <a key={phone.href} href={phone.href} className="min-h-11 py-2 text-sm text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{phone.label}</a>
+                    <a key={phone.href} href={phone.href} className="text-sm leading-6 text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{phone.label}</a>
                   ))}
                 </div>
               </div>
