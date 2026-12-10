@@ -595,7 +595,7 @@ export default function App() {
               <h3 className="mb-4 text-sm font-semibold text-[#F3D899]">{tr('Реквизиты компании', 'Company details')}</h3>
               <p className="text-sm leading-6">ООО «Зерновые Решения»</p>
               <dl className="mt-3 space-y-2 text-sm leading-6 text-[#f1dde1]">
-                {[['ИНН / TIN', '1234567890'], ['КПП / KPP', '123456789'], ['ОГРН / PSRN', '1234567890123']].map(([label, value]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline break-all">{value}</dd></div>)}
+                {[['ИНН / TIN', '2369010595'], ['КПП / KPP', '236901001'], ['ОГРН / PSRN', '1232300071574 от 8 декабря 2023 г.'], ['Юридический адрес / Legal address', '353730, Россия, Краснодарский край, Каневской район, станица Каневская, ул. Хлеборобная, 63']].map(([label, value]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline break-all">{value}</dd></div>)}
               </dl>
               <button onClick={() => goContact(tr('Прошу направить карточку предприятия и реквизиты.', 'Please send your company details.'))} className="mt-3 min-h-11 text-left text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Запросить карточку предприятия', 'Request company details')}</button>
             </div>
@@ -605,7 +605,6 @@ export default function App() {
           <button type="button" onClick={scrollToTop} className="col-span-2 flex items-center text-left md:col-span-1"><img src={`${import.meta.env.BASE_URL}/images/logo-cream.png`} alt="Зерновые Решения" className="h-14 w-32 object-contain md:h-16 md:w-36" /></button>
           <div className="min-w-0 md:justify-self-center">
             <p className="text-xs leading-5 text-[#f1dde1]">© ООО «Зерновые Решения» 2026</p>
-          {/* <button type="button" onClick={() => { setPrivacyOpen(true); scrollToSection('privacy'); }} className="mt-1 inline-flex min-h-11 items-center text-xs text-[#F3D899] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Политика конфиденциальности', 'Privacy policy')}</button> */}
           </div>
           <button onClick={() => changeLanguage(!english)} className="min-h-11 whitespace-nowrap text-xs focus-visible:ring-2 focus-visible:ring-[#F3D899]" aria-label="Сменить язык">RU / EN<span className="ml-3 text-[#F3D899]">{english ? 'EN' : 'RU'}</span></button>
         </div>
