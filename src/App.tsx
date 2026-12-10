@@ -71,7 +71,7 @@ function FactoryGallery({ english, tr }: { english: boolean; tr: Translate }) {
   }
 
   return (
-    <div className="relative h-[420px] overflow-hidden rounded-xl bg-[#ded6c4]">
+    <div className="relative h-[320px] overflow-hidden rounded-xl bg-[#ded6c4] sm:h-[360px] lg:h-[420px]">
       <AnimatePresence initial={false} custom={direction}>
         <motion.div
           key={image.file}
@@ -94,15 +94,15 @@ function FactoryGallery({ english, tr }: { english: boolean; tr: Translate }) {
           />
         </motion.div>
       </AnimatePresence>
-      <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-sm bg-[#F4EBD9] px-5 py-3"><Icon name="shield" className="text-[#6A2C3E]" /><span className="text-sm">{tr('Прозрачность на каждом этапе', 'Transparency at every stage')}</span></div>
-      <div className="absolute bottom-6 right-6 flex items-center gap-2">
-        <span className="mr-1 rounded-sm bg-[#F4EBD9] px-3 py-2 text-xs tabular-nums text-[#6A2C3E]" aria-live="polite">
+      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-sm bg-[#F4EBD9] px-3 py-2 sm:bottom-6 sm:left-6 sm:top-auto sm:gap-3 sm:px-5 sm:py-3"><Icon name="shield" className="h-5 w-5 text-[#6A2C3E] sm:h-6 sm:w-6" /><span className="text-xs sm:text-sm">{tr('Прозрачность на каждом этапе', 'Transparency at every stage')}</span></div>
+      <div className="absolute bottom-3 right-3 flex items-center gap-2 sm:bottom-6 sm:right-6">
+        <span className="mr-1 flex h-11 items-center rounded-sm bg-[#F4EBD9] px-3 text-xs tabular-nums text-[#6A2C3E]" aria-live="polite">
           {String(activeIndex + 1).padStart(2, '0')} / {String(factoryImages.length).padStart(2, '0')}
         </span>
-        <button type="button" onClick={() => showImage(-1)} aria-label={tr('Предыдущее фото', 'Previous photo')} className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#F4EBD9] text-[#6A2C3E] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">
+        <button type="button" onClick={() => showImage(-1)} aria-label={tr('Предыдущее фото', 'Previous photo')} className="flex h-11 w-11 items-center justify-center rounded-sm bg-[#F4EBD9] text-[#6A2C3E] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
-        <button type="button" onClick={() => showImage(1)} aria-label={tr('Следующее фото', 'Next photo')} className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#F4EBD9] text-[#6A2C3E] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">
+        <button type="button" onClick={() => showImage(1)} aria-label={tr('Следующее фото', 'Next photo')} className="flex h-11 w-11 items-center justify-center rounded-sm bg-[#F4EBD9] text-[#6A2C3E] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
