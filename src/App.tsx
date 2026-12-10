@@ -154,7 +154,7 @@ function ContactDepartmentField({
         }}
         className={control}
       >
-        <option value="dealer">{english ? 'Dealer in Russia' : 'По поставке'}</option>
+        <option value="dealer">{english ? 'Dealer in Russia' : 'Информация о поставке'}</option>
         <option value="company-details">{english ? 'Company details' : 'Информация о предприятии'}</option>
       </select>
     </label>
