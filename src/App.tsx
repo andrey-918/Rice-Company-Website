@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
 type IconName = 'arrow' | 'grain' | 'cycle' | 'factory' | 'pin' | 'shield' | 'file' | 'close' | 'menu';
+type ContactDepartment = 'dealer' | 'company-details';
 const iconComponents = {
   arrow: ArrowRight,
   grain: Leaf,
@@ -131,6 +132,34 @@ const features: { icon: IconName; title: string; text: string }[] = [
 ];
 const control = 'min-h-11 rounded-sm border border-[#6A2C3E]/25 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]';
 const commentField = `${control} h-32 resize-none overflow-y-auto`;
+
+function ContactDepartmentField({
+  value,
+  onChange,
+  english,
+}: {
+  value: ContactDepartment;
+  onChange: (department: ContactDepartment) => void;
+  english: boolean;
+}) {
+  return (
+    <label className="grid gap-2 text-sm">
+      {english ? 'Request department' : 'Куда направить запрос'}
+      <select
+        name="department"
+        value={value}
+        onChange={event => {
+          const department = event.currentTarget.value;
+          if (department === 'dealer' || department === 'company-details') onChange(department);
+        }}
+        className={control}
+      >
+        <option value="dealer">{english ? 'Dealer in Russia' : 'Дилеру по РФ'}</option>
+        <option value="company-details">{english ? 'Company details card request' : 'Запрос карточки предприятия'}</option>
+      </select>
+    </label>
+  );
+}
 
 function AnimatedCounter() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -285,9 +314,11 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('top');
   const [comment, setComment] = useState('');
   const [message, setMessage] = useState('');
+  const [department, setDepartment] = useState<ContactDepartment>('dealer');
   const [modalOpen, setModalOpen] = useState(false);
   const [modalComment, setModalComment] = useState('');
   const [modalMessage, setModalMessage] = useState('');
+  const [modalDepartment, setModalDepartment] = useState<ContactDepartment>('dealer');
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const tr = (ru: string, en: string) => english ? en : ru;
   const changeLanguage = (nextEnglish: boolean) => {
@@ -309,10 +340,12 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const scrollToTop = () => scrollToSection('top');
-  const goContact = (product?: string) => {
+  const goContact = (product?: string, nextDepartment: ContactDepartment = 'dealer') => {
     const initialComment = product ? `${tr('Интересует оптовая поставка:', 'Wholesale enquiry:')} ${product}` : '';
     setComment(initialComment);
     setModalComment(initialComment);
+    setDepartment(nextDepartment);
+    setModalDepartment(nextDepartment);
     setModalMessage('');
     setModalOpen(true);
     setMenu(false);
@@ -552,6 +585,7 @@ export default function App() {
             <form onSubmit={event => handleDemoSubmit(event, setMessage)} className="grid content-start gap-5">
               <div className="grid gap-5 sm:grid-cols-2"><label className="grid gap-2 text-sm">{tr('Ваше имя', 'Your name')} *<input id="contact-name" name="name" autoComplete="name" required placeholder={tr('Иван', 'John')} className={control} /></label><label className="grid gap-2 text-sm">{tr('Телефон', 'Phone')} *<input name="phone" type="tel" autoComplete="tel" required placeholder="+7 (___) ___-__-__" className={control} /></label></div>
               <label className="grid gap-2 text-sm">{tr('Компания', 'Company')}<input id="contact-company" name="company" autoComplete="off" placeholder={english ? 'Company name' : 'ООО «Ваша компания»'} className={control} /></label>
+              <ContactDepartmentField value={department} onChange={setDepartment} english={english} />
               <label className="grid gap-2 text-sm">Email *<input name="email" type="email" autoComplete="email" required placeholder="company@example.ru" className={control} /></label>
               <label className="grid gap-2 text-sm">{tr('Комментарий', 'Comment')}<textarea name="comment" rows={3} value={comment} onChange={e => setComment(e.target.value)} placeholder={tr('Продукция, объём и пожелания к поставке', 'Products, volume and delivery requirements')} className={commentField} /></label>
               <div className="flex flex-wrap items-center gap-5"><button type="submit" className="flex min-h-13 items-center gap-14 rounded-sm bg-[#6A2C3E] px-7 text-sm text-white hover:bg-[#512132] focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">{tr('Отправить', 'Submit')}<Icon name="arrow" className="h-4 w-4" /></button><p className="max-w-[260px] text-xs leading-5 text-[#655f56]"></p></div>
@@ -604,7 +638,7 @@ export default function App() {
                   ))}
                 </div>
               </div>
-              <a href="mailto:info@firmageorgial.ru" className="mt-2 inline-flex min-h-11 items-center break-all text-sm text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">info@firmageorgial.ru</a>
+              <button type="button" onClick={() => goContact(undefined, 'dealer')} className="mt-2 inline-flex min-h-11 items-center text-left text-sm text-[#F3D899] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Связаться с дилером', 'Contact the dealer')}</button>
             </div>
             <div className="min-w-0">
               <h3 className="mb-4 text-sm font-semibold text-[#F3D899]">{tr('Реквизиты компании', 'Company details')}</h3>
@@ -620,7 +654,7 @@ export default function App() {
                   <dd className="break-words">353730, Россия, Краснодарский край,<br />Каневской район, станица Каневская,<br />ул. Хлеборобная, 63</dd>
                 </div>
               </dl>
-              <button onClick={() => goContact(tr('Прошу направить карточку предприятия и реквизиты.', 'Please send your company details.'))} className="mt-3 min-h-11 text-left text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Запросить карточку предприятия', 'Request company details')}</button>
+              <button onClick={() => goContact(tr('Прошу направить карточку предприятия и реквизиты.', 'Please send your company details.'), 'company-details')} className="mt-3 min-h-11 text-left text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Запросить карточку предприятия', 'Request company details')}</button>
             </div>
           </div>
         </div>
@@ -647,6 +681,7 @@ export default function App() {
         <form onSubmit={event => handleDemoSubmit(event, setModalMessage)} className="grid gap-4">
           <label className="grid gap-2 text-sm">{tr('Ваше имя', 'Your name')} *<input id="modal-name" name="name" autoComplete="name" required placeholder={tr('Иван', 'John')} className={control} /></label>
           <label className="grid gap-2 text-sm">{tr('Компания', 'Company')}<input id="modal-company" name="company" autoComplete="off" placeholder={english ? 'Company name' : 'ООО «Ваша компания»'} className={control} /></label>
+          <ContactDepartmentField value={modalDepartment} onChange={setModalDepartment} english={english} />
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-2 text-sm">{tr('Телефон', 'Phone')} *<input name="phone" type="tel" autoComplete="tel" required placeholder="+7 (___) ___-__-__" className={control} /></label>
             <label className="grid gap-2 text-sm">Email *<input name="email" type="email" autoComplete="email" required placeholder="company@example.ru" className={control} /></label>
