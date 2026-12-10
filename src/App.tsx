@@ -165,7 +165,7 @@ function AnimatedCounter() {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.8 });
   const count = useMotionValue(0);
-  const roundedCount = useTransform(count, value => Math.round(value));
+  const roundedCount = useTransform(count, value => Math.round(value));2-
 
   useEffect(() => {
     if (!isInView) return;
@@ -624,7 +624,7 @@ export default function App() {
               <p className="text-sm leading-6 text-[#f1dde1]">{tr('Ваш надёжный поставщик рисовой крупы напрямую от производителя', 'Your reliable supplier of rice groats directly from the manufacturer')}</p>
               <div>
                 <p className="mt-3 text-sm leading-6 text-[#f1dde1]">{tr('Адрес:', 'Address:')} 129594, г. Москва,</p>
-                <dd className="break-words">ул. 2-я Марьиной Рощи, д. 2А.</dd>
+                <dd className="mt-3 text-sm leading-6 text-[#f1dde1]">ул. 2-я Марьиной Рощи, д. 2А.</dd>
               </div>
               <div className="mt-3">
                 <p className="text-sm leading-6 text-[#f1dde1]">{tr('Телефоны:', 'Phone numbers:')}</p>
