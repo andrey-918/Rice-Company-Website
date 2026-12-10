@@ -595,7 +595,11 @@ export default function App() {
               <h3 className="mb-4 text-sm font-semibold text-[#F3D899]">{tr('Реквизиты компании', 'Company details')}</h3>
               <p className="text-sm leading-6">ООО «Зерновые Решения»</p>
               <dl className="mt-3 space-y-2 text-sm leading-6 text-[#f1dde1]">
-                {[['ИНН / TIN', '2369010595'], ['КПП / KPP', '236901001'], ['ОГРН / PSRN', '1232300071574 от 8 декабря 2023 г.']].map(([label, value]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline break-words">{value}</dd></div>)}
+                {[['ИНН / TIN', '2369010595'], ['КПП / KPP', '236901001']].map(([label, value]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline break-words">{value}</dd></div>)}
+                <div>
+                  <dt>ОГРН / PSRN:</dt>
+                  <dd className="break-words">1232300071574<br />от 8 декабря 2023 г.</dd>
+                </div>
                 <div>
                   <dt>Юр. адрес / Legal address:</dt>
                   <dd className="break-words">353730, Россия, Краснодарский край,<br />Каневской район, станица Каневская,<br />ул. Хлеборобная, 63</dd>
