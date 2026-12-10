@@ -40,13 +40,10 @@ function Photo({ src, alt, className = '' }: { src: string; alt: string; classNa
 }
 
 const factoryImages = [
-  { file: 'rice-quality-factory.webp', alt: ['Производственная линия рисового завода', 'Rice factory production line'] },
-  { file: 'factory-warehouse.webp', alt: ['Склад готовой рисовой продукции', 'Finished rice products in the warehouse'] },
-  { file: 'factory-quality-lab.webp', alt: ['Проверка качества риса в лаборатории', 'Rice quality testing in the laboratory'] },
-  { file: 'factory-production-line.webp', alt: ['Оборудование для переработки риса', 'Rice processing equipment'] },
-  { file: 'factory-exterior.webp', alt: ['Здание рисового завода и силосы', 'Rice factory building and silos'] },
-  { file: 'factory-packaging-line.webp', alt: ['Упаковка риса на производственной линии', 'Rice packaging on the production line'] },
-  { file: 'factory-grain-receiving.webp', alt: ['Приёмка зерна на заводе', 'Grain receiving at the factory'] },
+  { file: 'factory-grain-receiving.png', alt: ['Приёмка зерна на заводе', 'Grain receiving at the factory'] },
+  { file: 'Yellow-loader.png', alt: ['Погрузка зерна фронтальным погрузчиком', 'Grain loading with a front loader'] },
+  { file: 'white-track.png', alt: ['Грузовик у здания завода', 'Truck outside the factory building'] },
+  { file: 'factory-warehouse.png', alt: ['Склад продукции в мешках', 'Bagged products in the warehouse'] },
 ];
 
 function FactoryGallery({ english, tr }: { english: boolean; tr: Translate }) {
@@ -475,7 +472,7 @@ export default function App() {
 
       <main>
         <section id="top" className="relative isolate flex min-h-[650px] items-center bg-[#39423a] text-white lg:min-h-[690px]">
-          <Photo src={`${import.meta.env.BASE_URL}/images/rice-factory.png`} alt="Современный рисоперерабатывающий комплекс на Кубани" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <Photo src={`${import.meta.env.BASE_URL}/images/factory-exterior.png`} alt="Рисовый завод и техника на территории предприятия" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#18251f]/85 via-[#18251f]/55 to-[#18251f]/10" />
           <div className="mx-auto w-full max-w-[1440px] px-6 pb-28 pt-20 lg:px-14">
             <div className="mb-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[#F3D899]"><span className="h-px w-8 bg-[#F3D899]" />{tr('Выращено на Кубани. Создано для бизнеса.', 'Grown in Kuban. Made for business.')}</div>
