@@ -597,8 +597,8 @@ export default function App() {
               <dl className="mt-3 space-y-2 text-sm leading-6 text-[#f1dde1]">
                 {[['ИНН / TIN', '2369010595'], ['КПП / KPP', '236901001']].map(([label, value]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline break-words">{value}</dd></div>)}
                 <div>
-                  <dt>ОГРН / PSRN:</dt>
-                  <dd className="break-words">1232300071574<br />от 8 декабря 2023 г.</dd>
+                  <dt>ОГРН / PSRN: 1232300071574</dt>
+                  <dd className="break-words">от 8 декабря 2023 г.</dd>
                 </div>
                 <div>
                   <dt>Юр. адрес / Legal address:</dt>
