@@ -585,11 +585,23 @@ export default function App() {
               <button onClick={() => goContact(tr('Прошу рассчитать стоимость и сроки доставки.', 'Please quote delivery costs and lead times.'))} className="mt-4 flex min-h-11 items-center gap-3 text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Рассчитать доставку', 'Request delivery quote')}<Icon name="arrow" className="h-4 w-4" /></button>
             </div>
             <div className="min-w-0">
-              <h3 className="mb-4 text-sm font-semibold text-[#F3D899]">{tr('Отдел продаж', 'Sales team')}</h3>
-              <a href="mailto:info@zr-agro.ru" className="flex min-h-11 items-center break-all text-lg focus-visible:ring-2 focus-visible:ring-[#F3D899]">info@zr-agro.ru</a>
-              <p className="mt-2 text-sm leading-6 text-[#f1dde1]">{tr('Пн–пт, 09:00–18:00 (МСК)', 'Mon–Fri, 09:00–18:00 (MSK)')}</p>
-              <p className="mt-4 text-sm leading-6 text-[#f1dde1]">{tr('Россия, Краснодарский край,', 'Russia, Krasnodar region,')}<br />{tr('Красноармейский район, станица Полтавская', 'Krasnoarmeysky district, Poltavskaya stanitsa')}</p>
-              <button onClick={() => goContact(tr('Прошу направить коммерческое предложение.', 'Please send a commercial proposal.'))} className="mt-4 min-h-11 text-left text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Запросить предложение', 'Request a proposal')}</button>
+              <h3 className="mb-2 text-sm font-semibold text-[#F3D899]">ООО «Джорджия»</h3>
+              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-[#F3D899]">{tr('Дилер по РФ', 'Distributor across Russia')}</p>
+              <p className="text-sm leading-6 text-[#f1dde1]">{tr('Ваш надёжный поставщик рисовой крупы напрямую от производителя', 'Your reliable supplier of rice groats directly from the manufacturer')}</p>
+              <p className="mt-3 text-sm leading-6 text-[#f1dde1]">{tr('Адрес:', 'Address:')} 129594, г. Москва, ул. 2-я Марьиной Рощи, д. 2А.</p>
+              <div className="mt-3">
+                <p className="text-sm leading-6 text-[#f1dde1]">{tr('Телефоны:', 'Phone numbers:')}</p>
+                <div className="flex flex-col items-start">
+                  {[
+                    { label: '(495) 640-86-36', href: 'tel:+74956408636' },
+                    { label: '(495) 640-86-37', href: 'tel:+74956408637' },
+                    { label: '(495) 640-86-38', href: 'tel:+74956408638' },
+                  ].map(phone => (
+                    <a key={phone.href} href={phone.href} className="min-h-11 py-2 text-sm text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{phone.label}</a>
+                  ))}
+                </div>
+              </div>
+              <a href="mailto:info@firmageorgial.ru" className="mt-2 inline-flex min-h-11 items-center break-all text-sm text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">info@firmageorgial.ru</a>
             </div>
             <div className="min-w-0">
               <h3 className="mb-4 text-sm font-semibold text-[#F3D899]">{tr('Реквизиты компании', 'Company details')}</h3>
