@@ -624,7 +624,7 @@ export default function App() {
               <p className="text-sm leading-6 text-[#f1dde1]">{tr('Ваш надёжный поставщик рисовой крупы напрямую от производителя', 'Your reliable supplier of rice groats directly from the manufacturer')}</p>
               <div>
                 <p className="mt-3 text-sm leading-6 text-[#f1dde1]">{tr('Адрес:', 'Address:')} 129594, г. Москва,</p>
-                <dd className="mt-3 text-sm leading-6 text-[#f1dde1]">ул. 2-я Марьиной Рощи, д. 2А.</dd>
+                <p className="mt-3 text-sm leading-6 text-[#f1dde1]">ул. 2-я Марьиной Рощи, д. 2А.</p>
               </div>
               <div className="mt-3">
                 <p className="text-sm leading-6 text-[#f1dde1]">{tr('Телефоны:', 'Phone numbers:')}</p>
