@@ -144,7 +144,7 @@ function ContactDepartmentField({
 }) {
   return (
     <label className="grid gap-2 text-sm">
-      {english ? 'Request department' : 'Куда направить запрос'}
+      {english ? 'Question topic' : 'Тема вопроса'}
       <select
         name="department"
         value={value}
@@ -154,8 +154,8 @@ function ContactDepartmentField({
         }}
         className={control}
       >
-        <option value="dealer">{english ? 'Dealer in Russia' : 'Дилеру по РФ'}</option>
-        <option value="company-details">{english ? 'Company details card request' : 'Запрос карточки предприятия'}</option>
+        <option value="dealer">{english ? 'Dealer in Russia' : 'По поставке'}</option>
+        <option value="company-details">{english ? 'Company details' : 'Информация о предприятии'}</option>
       </select>
     </label>
   );
