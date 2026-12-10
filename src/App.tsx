@@ -45,6 +45,12 @@ const factoryImages = [
   { file: 'white-track.png', alt: ['Грузовик у здания завода', 'Truck outside the factory building'] },
   { file: 'factory-warehouse.png', alt: ['Склад продукции в мешках', 'Bagged products in the warehouse'] },
 ];
+const certificates = [
+  { file: 'ДС_РА08.В.84338-26_ГОСТ.pdf', title: ['Декларация соответствия ГОСТ 6292-93', 'GOST 6292-93 declaration of conformity'] },
+  { file: 'ДС_РА08.В.84563-26_ТУ-002.pdf', title: ['Декларация соответствия ТУ 10.61.12-002', 'TU 10.61.12-002 declaration of conformity'] },
+  { file: 'ДС_РА08.В.84741-26_ТУ-003.pdf', title: ['Декларация соответствия ТУ 10.61.12-003', 'TU 10.61.12-003 declaration of conformity'] },
+  { file: 'ХАССП.jpg', title: ['Сертификат системы менеджмента ХАССП', 'HACCP management system certificate'] },
+];
 
 function FactoryGallery({ english, tr }: { english: boolean; tr: Translate }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -282,7 +288,6 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalComment, setModalComment] = useState('');
   const [modalMessage, setModalMessage] = useState('');
-  const [docMessage, setDocMessage] = useState('');
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const tr = (ru: string, en: string) => english ? en : ru;
   const changeLanguage = (nextEnglish: boolean) => {
@@ -379,16 +384,6 @@ export default function App() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
-  function downloadDocument(documentName: string) {
-    const text = `Зерновые Решения\n${documentName}\n\nДемонстрационный файл для макета сайта.\nОфициальную копию документа можно запросить по адресу info@zr-agro.ru.`;
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${documentName.replace(/[^a-zA-Z0-9а-яА-Я-]+/g, '-')}-demo.txt`;
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setDocMessage(tr(`Демо-файл «${documentName}» скачан.`, `Demo file “${documentName}” downloaded.`));
-  }
   function handleDemoSubmit(event: FormEvent<HTMLFormElement>, setStatus: (status: string) => void) {
     event.preventDefault();
     setStatus(tr('Демо-режим: заявка не отправлена и не сохранена.', 'Demo mode: your enquiry was not sent or saved.'));
@@ -547,8 +542,7 @@ export default function App() {
         <motion.section id="documents" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.55 }} className="mx-auto grid max-w-[1440px] scroll-mt-24 gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-14 lg:py-28">
           <FactoryGallery english={english} tr={tr} />
           <div><p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#6A2C3E]">03 / {tr('Качество и доверие', 'Quality & trust')}</p><h2 className="text-4xl font-medium leading-[1.16] tracking-[-0.035em] lg:text-[44px]">{tr('Документы подтверждают соответствие', 'Documented quality and compliance')}</h2><p className="mt-5 text-sm leading-7 text-[#655f56]">{tr('Наша продукция соответствует требованиям отраслевых стандартов. Предоставляем сопроводительные документы на каждую партию.', 'Our products meet industry standards. Supporting documentation is available for every batch.')}</p>
-            <div className="my-6 grid gap-2">{['ГОСТ 6292-93', 'ТУ 10.61.12-002', 'ТУ 10.61.12-003'].map(d => <button key={d} type="button" onClick={() => downloadDocument(d)} className="group flex min-h-14 items-center gap-3 rounded-lg border border-[#6A2C3E]/15 bg-[#fffdf8]/70 px-4 text-left transition hover:border-[#6A2C3E]/50 hover:bg-[#fffdf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]"><Icon name="file" className="h-5 w-5 text-[#6A2C3E]" /><span className="flex-1 text-sm font-medium">{d}</span><span className="text-xs text-[#655f56]">{tr('Демо-файл', 'Demo file')}</span><Icon name="arrow" className="h-4 w-4 text-[#6A2C3E] transition-transform group-hover:translate-x-1" /></button>)}</div>
-            {docMessage && <p role="status" className="mt-3 text-sm text-[#6A2C3E]">{docMessage}</p>}
+            <div className="my-6 grid gap-2">{certificates.map(certificate => <a key={certificate.file} href={`${import.meta.env.BASE_URL}/certificates/${encodeURIComponent(certificate.file)}`} download={certificate.file} className="group flex min-h-14 items-center gap-3 rounded-lg border border-[#6A2C3E]/15 bg-[#fffdf8]/70 px-4 text-left transition hover:border-[#6A2C3E]/50 hover:bg-[#fffdf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]"><Icon name="file" className="h-5 w-5 text-[#6A2C3E]" /><span className="flex-1 text-sm font-medium">{certificate.title[english ? 1 : 0]}</span><span className="text-xs text-[#655f56]">{tr('Скачать', 'Download')}</span><Icon name="arrow" className="h-4 w-4 text-[#6A2C3E] transition-transform group-hover:translate-x-1" /></a>)}</div>
           </div>
         </motion.section>
 
