@@ -1,6 +1,8 @@
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   Factory,
   Leaf,
@@ -35,6 +37,66 @@ function Photo({ src, alt, className = '' }: { src: string; alt: string; classNa
   return error
     ? <div className={`flex items-center justify-center bg-[#ded6c4] text-[#6A2C3E] ${className}`} role="img" aria-label={alt}><Icon name="grain" className="h-20 w-20" /></div>
     : <img src={src} alt={alt} onError={() => setError(true)} className={className} />;
+}
+
+const factoryImages = [
+  { file: 'rice-quality-factory.webp', alt: ['Производственная линия рисового завода', 'Rice factory production line'] },
+  { file: 'factory-warehouse.webp', alt: ['Склад готовой рисовой продукции', 'Finished rice products in the warehouse'] },
+  { file: 'factory-quality-lab.webp', alt: ['Проверка качества риса в лаборатории', 'Rice quality testing in the laboratory'] },
+  { file: 'factory-production-line.webp', alt: ['Оборудование для переработки риса', 'Rice processing equipment'] },
+  { file: 'factory-exterior.webp', alt: ['Здание рисового завода и силосы', 'Rice factory building and silos'] },
+  { file: 'factory-packaging-line.webp', alt: ['Упаковка риса на производственной линии', 'Rice packaging on the production line'] },
+  { file: 'factory-grain-receiving.webp', alt: ['Приёмка зерна на заводе', 'Grain receiving at the factory'] },
+];
+
+function FactoryGallery({ english, tr }: { english: boolean; tr: Translate }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const image = factoryImages[activeIndex];
+
+  function showImage(step: number) {
+    setDirection(step);
+    setActiveIndex(index => (index + step + factoryImages.length) % factoryImages.length);
+  }
+
+  return (
+    <div className="relative h-[420px] overflow-hidden rounded-xl bg-[#ded6c4]">
+      <AnimatePresence initial={false} custom={direction}>
+        <motion.div
+          key={image.file}
+          custom={direction}
+          variants={{
+            enter: (step: number) => ({ opacity: 0, x: step * 56 }),
+            center: { opacity: 1, x: 0 },
+            exit: (step: number) => ({ opacity: 0, x: step * -56 }),
+          }}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.4, ease: 'easeInOut' }}
+          className="absolute inset-0"
+        >
+          <Photo
+            src={`${import.meta.env.BASE_URL}/images/${image.file}`}
+            alt={image.alt[english ? 1 : 0]}
+            className="h-full w-full object-cover object-center"
+          />
+        </motion.div>
+      </AnimatePresence>
+      <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-sm bg-[#F4EBD9] px-5 py-3"><Icon name="shield" className="text-[#6A2C3E]" /><span className="text-sm">{tr('Прозрачность на каждом этапе', 'Transparency at every stage')}</span></div>
+      <div className="absolute bottom-6 right-6 flex items-center gap-2">
+        <span className="mr-1 rounded-sm bg-[#F4EBD9] px-3 py-2 text-xs tabular-nums text-[#6A2C3E]" aria-live="polite">
+          {String(activeIndex + 1).padStart(2, '0')} / {String(factoryImages.length).padStart(2, '0')}
+        </span>
+        <button type="button" onClick={() => showImage(-1)} aria-label={tr('Предыдущее фото', 'Previous photo')} className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#F4EBD9] text-[#6A2C3E] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => showImage(1)} aria-label={tr('Следующее фото', 'Next photo')} className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#F4EBD9] text-[#6A2C3E] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 const products = [
@@ -478,7 +540,7 @@ export default function App() {
         </motion.section>
 
         <motion.section id="documents" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.55 }} className="mx-auto grid max-w-[1440px] scroll-mt-24 gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-14 lg:py-28">
-          <div className="relative h-[420px] overflow-hidden rounded-xl bg-[#ded6c4]"><Photo src={`${import.meta.env.BASE_URL}/images/rice-quality-factory.webp`} alt="Производственные и складские площади рисового завода" className="h-full w-full object-cover object-right" /><div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-sm bg-[#F4EBD9] px-5 py-3"><Icon name="shield" className="text-[#6A2C3E]" /><span className="text-sm">{tr('Прозрачность на каждом этапе', 'Transparency at every stage')}</span></div></div>
+          <FactoryGallery english={english} tr={tr} />
           <div><p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#6A2C3E]">03 / {tr('Качество и доверие', 'Quality & trust')}</p><h2 className="text-4xl font-medium leading-[1.16] tracking-[-0.035em] lg:text-[44px]">{tr('Документы подтверждают соответствие', 'Documented quality and compliance')}</h2><p className="mt-5 text-sm leading-7 text-[#655f56]">{tr('Наша продукция соответствует требованиям отраслевых стандартов. Предоставляем сопроводительные документы на каждую партию.', 'Our products meet industry standards. Supporting documentation is available for every batch.')}</p>
             <div className="my-6 grid gap-2">{['ГОСТ 6292-93', 'ТУ 10.61.12-002', 'ТУ 10.61.12-003'].map(d => <button key={d} type="button" onClick={() => downloadDocument(d)} className="group flex min-h-14 items-center gap-3 rounded-lg border border-[#6A2C3E]/15 bg-[#fffdf8]/70 px-4 text-left transition hover:border-[#6A2C3E]/50 hover:bg-[#fffdf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]"><Icon name="file" className="h-5 w-5 text-[#6A2C3E]" /><span className="flex-1 text-sm font-medium">{d}</span><span className="text-xs text-[#655f56]">{tr('Демо-файл', 'Demo file')}</span><Icon name="arrow" className="h-4 w-4 text-[#6A2C3E] transition-transform group-hover:translate-x-1" /></button>)}</div>
             {docMessage && <p role="status" className="mt-3 text-sm text-[#6A2C3E]">{docMessage}</p>}
