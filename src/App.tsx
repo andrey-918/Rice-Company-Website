@@ -132,6 +132,78 @@ const features: { icon: IconName; title: string; text: string }[] = [
 ];
 const control = 'min-h-11 rounded-sm border border-[#6A2C3E]/25 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]';
 const commentField = `${control} h-32 resize-none overflow-y-auto`;
+const emailPattern = String.raw`[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}`;
+
+function NameField({ english, id }: { english: boolean; id: string }) {
+  const [name, setName] = useState('');
+
+  return (
+    <label className="grid gap-2 text-sm">
+      {english ? 'Your name' : 'Ваше имя'} *
+      <input
+        id={id}
+        name="name"
+        autoComplete="name"
+        required
+        value={name}
+        onChange={event => setName(event.currentTarget.value.replace(/[^\p{L}\s'-]/gu, ''))}
+        placeholder={english ? 'John' : 'Иван'}
+        className={control}
+      />
+    </label>
+  );
+}
+
+function PhoneField({ english, id }: { english: boolean; id: string }) {
+  const [digits, setDigits] = useState('');
+
+  function updatePhone(value: string) {
+    let nextDigits = value.replace(/\D/g, '');
+    if (nextDigits.length > 10 && /^[78]/.test(nextDigits)) nextDigits = nextDigits.slice(1);
+    setDigits(nextDigits.slice(0, 10));
+  }
+
+  return (
+    <label className="grid gap-2 text-sm">
+      {english ? 'Phone' : 'Телефон'} *
+      <span className="flex min-h-11 overflow-hidden rounded-sm border border-[#6A2C3E]/25 bg-transparent focus-within:ring-2 focus-within:ring-[#6A2C3E]">
+        <span className="flex items-center border-r border-[#6A2C3E]/25 px-4 text-sm" aria-hidden="true">+7</span>
+        <input
+          id={id}
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          value={digits}
+          onChange={event => updatePhone(event.currentTarget.value)}
+          required
+          pattern="[0-9]{10}"
+          title={english ? 'Enter 10 digits after +7.' : 'Введите 10 цифр номера после +7.'}
+          placeholder="9000000000"
+          className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
+        />
+        <input type="hidden" name="phone" value={`+7${digits}`} />
+      </span>
+    </label>
+  );
+}
+
+function EmailField({ english }: { english: boolean }) {
+  return (
+    <label className="grid gap-2 text-sm">
+      Email *
+      <input
+        name="email"
+        type="email"
+        autoComplete="email"
+        required
+        pattern={emailPattern}
+        title={english ? 'Enter an email in the format name@example.com.' : 'Введите email в формате name@example.ru.'}
+        placeholder="company@example.ru"
+        className={control}
+      />
+    </label>
+  );
+}
 
 function ContactDepartmentField({
   value,
@@ -315,10 +387,12 @@ export default function App() {
   const [comment, setComment] = useState('');
   const [message, setMessage] = useState('');
   const [department, setDepartment] = useState<ContactDepartment>('dealer');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalComment, setModalComment] = useState('');
   const [modalMessage, setModalMessage] = useState('');
   const [modalDepartment, setModalDepartment] = useState<ContactDepartment>('dealer');
+  const [modalIsSubmitting, setModalIsSubmitting] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const tr = (ru: string, en: string) => english ? en : ru;
   const changeLanguage = (nextEnglish: boolean) => {
@@ -417,9 +491,36 @@ export default function App() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
-  function handleDemoSubmit(event: FormEvent<HTMLFormElement>, setStatus: (status: string) => void) {
+  async function handleContactSubmit(
+    event: FormEvent<HTMLFormElement>,
+    setStatus: (status: string) => void,
+    setSubmitting: (submitting: boolean) => void,
+  ) {
     event.preventDefault();
-    setStatus(tr('Демо-режим: заявка не отправлена и не сохранена.', 'Demo mode: your enquiry was not sent or saved.'));
+    const formData = new FormData(event.currentTarget);
+    const payload = Object.fromEntries(formData.entries());
+    setStatus(tr('Отправляем заявку…', 'Sending your request…'));
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/contact.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error(`Contact API returned ${response.status}`);
+      const result: unknown = await response.json();
+      if (typeof result !== 'object' || result === null || !('ok' in result) || result.ok !== true) {
+        throw new Error('Contact API returned an invalid success response');
+      }
+      setStatus(tr('Заявка отправлена. Мы свяжемся с вами.', 'Your request has been sent. We will be in touch.'));
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      setStatus(tr('Не удалось отправить заявку. Попробуйте позже или напишите на info@zr-agro.ru.', 'We could not send your request. Please try again later or email info@zr-agro.ru.'));
+    } finally {
+      setSubmitting(false);
+    }
   }
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F4EBD9] font-sans text-[#333333] selection:bg-[#6A2C3E] selection:text-white">
@@ -582,13 +683,13 @@ export default function App() {
         <motion.section id="contacts" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55 }} className="scroll-mt-24 border-t border-[#333]/15 px-6 py-20 lg:px-14 lg:py-24">
           <div className="mx-auto grid max-w-[1328px] gap-12 lg:grid-cols-2 lg:gap-24">
             <div><p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#6A2C3E]">04 / {tr('Начнём сотрудничество', 'Let’s work together')}</p><h2 className="max-w-lg text-4xl font-medium leading-[1.16] tracking-[-0.035em] lg:text-[48px]">{tr('Кубанский рис для вашего бизнеса', 'Kuban rice for your business')}</h2><p className="mt-6 max-w-md text-sm leading-7 text-[#655f56]">{tr('Расскажите о ваших задачах — обсудим ассортимент, объёмы и условия поставки.', 'Tell us what you need — let’s discuss products, volumes and delivery terms.')}</p><a href="mailto:info@zr-agro.ru" className="mt-9 inline-flex min-h-11 items-center gap-6 border-b border-[#6A2C3E]/30 text-2xl text-[#6A2C3E]">info@zr-agro.ru<Icon name="arrow" className="h-5 w-5" /></a><p className="mt-5 flex items-start gap-2 text-sm leading-6 text-[#655f56]"><Icon name="pin" className="mt-1 h-4 w-4" /><span>{tr('Россия, Краснодарский край,', 'Russia, Krasnodar region,')}<br />{tr('Красноармейский район, станица Полтавская', 'Krasnoarmeysky district, Poltavskaya stanitsa')}</span></p></div>
-            <form onSubmit={event => handleDemoSubmit(event, setMessage)} className="grid content-start gap-5">
-              <div className="grid gap-5 sm:grid-cols-2"><label className="grid gap-2 text-sm">{tr('Ваше имя', 'Your name')} *<input id="contact-name" name="name" autoComplete="name" required placeholder={tr('Иван', 'John')} className={control} /></label><label className="grid gap-2 text-sm">{tr('Телефон', 'Phone')} *<input name="phone" type="tel" autoComplete="tel" required placeholder="+7 (___) ___-__-__" className={control} /></label></div>
+            <form onSubmit={event => handleContactSubmit(event, setMessage, setIsSubmitting)} className="grid content-start gap-5">
+              <div className="grid gap-5 sm:grid-cols-2"><NameField id="contact-name" english={english} /><PhoneField id="contact-phone" english={english} /></div>
               <label className="grid gap-2 text-sm">{tr('Компания', 'Company')}<input id="contact-company" name="company" autoComplete="off" placeholder={english ? 'Company name' : 'ООО «Ваша компания»'} className={control} /></label>
               <ContactDepartmentField value={department} onChange={setDepartment} english={english} />
-              <label className="grid gap-2 text-sm">Email *<input name="email" type="email" autoComplete="email" required placeholder="company@example.ru" className={control} /></label>
+              <EmailField english={english} />
               <label className="grid gap-2 text-sm">{tr('Комментарий', 'Comment')}<textarea name="comment" rows={3} value={comment} onChange={e => setComment(e.target.value)} placeholder={tr('Продукция, объём и пожелания к поставке', 'Products, volume and delivery requirements')} className={commentField} /></label>
-              <div className="flex flex-wrap items-center gap-5"><button type="submit" className="flex min-h-13 items-center gap-14 rounded-sm bg-[#6A2C3E] px-7 text-sm text-white hover:bg-[#512132] focus-visible:ring-2 focus-visible:ring-[#6A2C3E]">{tr('Отправить', 'Submit')}<Icon name="arrow" className="h-4 w-4" /></button><p className="max-w-[260px] text-xs leading-5 text-[#655f56]"></p></div>
+              <div className="flex flex-wrap items-center gap-5"><button type="submit" disabled={isSubmitting} className="flex min-h-13 items-center gap-14 rounded-sm bg-[#6A2C3E] px-7 text-sm text-white hover:bg-[#512132] focus-visible:ring-2 focus-visible:ring-[#6A2C3E] disabled:cursor-wait disabled:opacity-70">{isSubmitting ? tr('Отправка…', 'Sending…') : tr('Отправить', 'Submit')}<Icon name="arrow" className="h-4 w-4" /></button><p className="max-w-[260px] text-xs leading-5 text-[#655f56]"></p></div>
               {message && <p role="status" className="border-l-2 border-[#6A2C3E] pl-4 text-sm leading-6 text-[#6A2C3E]">{message}</p>}
             </form>
           </div>
@@ -616,7 +717,7 @@ export default function App() {
               <ul className="space-y-3 text-sm leading-6 text-[#f1dde1]">
                 {[tr('Самовывоз со склада в Краснодарском крае', 'Collection from our Krasnodar region warehouse'), tr('Автомобильные поставки по России', 'Road freight throughout Russia'), tr('Отгрузка: пн–пт, 08:00–17:00 (МСК)', 'Dispatch: Mon–Fri, 08:00–17:00 (MSK)'), tr('Сроки и стоимость рассчитываем под ваш маршрут', 'Lead times and costs quoted for your route')].map(item => <li key={item}>{item}</li>)}
               </ul>
-              <button onClick={() => goContact(tr('Прошу рассчитать стоимость и сроки доставки.', 'Please quote delivery costs and lead times.'))} className="mt-4 flex min-h-11 items-center gap-3 text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Рассчитать доставку', 'Request delivery quote')}<Icon name="arrow" className="h-4 w-4" /></button>
+              <button onClick={() => goContact(tr('Прошу рассчитать стоимость и сроки доставки.', 'Please quote delivery costs and lead times.'))} className="mt-4 flex min-h-11 items-center gap-3 text-sm text-[#F3D899] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Рассчитать доставку', 'Request delivery quote')}</button>
             </div>
             <div className="min-w-0">
               <h3 className="mb-2 text-sm font-semibold text-[#F3D899]">ООО «Джорджия»</h3>
@@ -664,7 +765,10 @@ export default function App() {
         </div>
         <details id="privacy" open={privacyOpen} onToggle={event => setPrivacyOpen(event.currentTarget.open)} className="mx-auto mt-8 max-w-[1328px] border-t border-white/15 pt-5 text-sm text-[#f1dde1]">
           <summary className="min-h-11 cursor-pointer font-medium text-[#F3D899] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D899]">{tr('Политика конфиденциальности', 'Privacy policy')}</summary>
-          <p className="max-w-3xl pb-3 text-xs leading-5">{tr('Демонстрационный текст для макета. Данные из формы сохраняются только в этом браузере и не отправляются на сервер. Перед публикацией необходимо заменить этот текст утверждённой политикой компании.', 'Placeholder policy for this prototype. Form data is saved only in this browser and is not sent to a server. Replace this with the company-approved policy before production.')}</p>
+          <div className="max-w-3xl space-y-3 pb-3 text-xs leading-5">
+            <p>{tr('ООО «Зерновые Решения» использует указанные в форме имя, компанию, телефон, email, выбранный отдел и комментарий только для рассмотрения обращения и связи с вами. После подключения серверного обработчика заявка будет направляться на почту выбранного отдела через Yandex Mail. Данные не публикуются и не используются для рекламных рассылок без отдельного согласия.', 'Zernovye Resheniya LLC uses the name, company, phone number, email, selected department and comment entered in the form only to handle your enquiry and contact you. Once the server handler is connected, requests will be sent to the selected department by email through Yandex Mail. Your information is not published or used for marketing emails without separate consent.')}</p>
+            <p>{tr('Сейчас серверный обработчик ещё не подключён: сайт не отправляет и не сохраняет введённые в форму данные. Для связи напишите на info@zr-agro.ru. Вопросы об обработке персональных данных также можно направить на этот адрес.', 'The server handler is not connected yet: this website does not send or store information entered in the form. To contact us, email info@zr-agro.ru. Questions about personal data processing can also be sent to this address.')}</p>
+          </div>
         </details>
       </footer>
       <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
@@ -675,16 +779,16 @@ export default function App() {
           </div>
           <button type="button" onClick={() => setModalOpen(false)} aria-label={tr('Закрыть окно', 'Close dialog')} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-[#6A2C3E]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E]"><Icon name="close" className="h-5 w-5" /></button>
         </div>
-        <form onSubmit={event => handleDemoSubmit(event, setModalMessage)} className="grid gap-4">
-          <label className="grid gap-2 text-sm">{tr('Ваше имя', 'Your name')} *<input id="modal-name" name="name" autoComplete="name" required placeholder={tr('Иван', 'John')} className={control} /></label>
+        <form onSubmit={event => handleContactSubmit(event, setModalMessage, setModalIsSubmitting)} className="grid gap-4">
+          <NameField id="modal-name" english={english} />
           <label className="grid gap-2 text-sm">{tr('Компания', 'Company')}<input id="modal-company" name="company" autoComplete="off" placeholder={english ? 'Company name' : 'ООО «Ваша компания»'} className={control} /></label>
           <ContactDepartmentField value={modalDepartment} onChange={setModalDepartment} english={english} />
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm">{tr('Телефон', 'Phone')} *<input name="phone" type="tel" autoComplete="tel" required placeholder="+7 (___) ___-__-__" className={control} /></label>
-            <label className="grid gap-2 text-sm">Email *<input name="email" type="email" autoComplete="email" required placeholder="company@example.ru" className={control} /></label>
+            <PhoneField id="modal-phone" english={english} />
+            <EmailField english={english} />
           </div>
           <label className="grid gap-2 text-sm">{tr('Комментарий', 'Comment')}<textarea name="comment" rows={3} value={modalComment} onChange={event => setModalComment(event.target.value)} placeholder={tr('Продукция, объём и пожелания к поставке', 'Products, volume and delivery requirements')} className={commentField} /></label>
-          <button type="submit" className="mt-1 flex min-h-13 items-center justify-between rounded-sm bg-[#6A2C3E] px-6 text-sm text-white transition hover:bg-[#512132] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E] focus-visible:ring-offset-2">{tr('Отправить заявку', 'Send enquiry')}<Icon name="arrow" className="h-4 w-4" /></button>
+          <button type="submit" disabled={modalIsSubmitting} className="mt-1 flex min-h-13 items-center justify-between rounded-sm bg-[#6A2C3E] px-6 text-sm text-white transition hover:bg-[#512132] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2C3E] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70">{modalIsSubmitting ? tr('Отправка…', 'Sending…') : tr('Отправить заявку', 'Send enquiry')}<Icon name="arrow" className="h-4 w-4" /></button>
           {modalMessage && <p role="status" className="border-l-2 border-[#6A2C3E] pl-4 text-sm leading-6 text-[#6A2C3E]">{modalMessage}</p>}
         </form>
       </Modal>
