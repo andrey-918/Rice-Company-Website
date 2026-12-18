@@ -50,6 +50,8 @@ const certificates = [
   { file: 'ДС_РА08.В.84338-26_ГОСТ.pdf', title: ['Декларация соответствия ГОСТ 6292-93', 'GOST 6292-93 declaration of conformity'] },
   { file: 'ДС_РА08.В.84563-26_ТУ-002.pdf', title: ['Декларация соответствия ТУ 10.61.12-002', 'TU 10.61.12-002 declaration of conformity'] },
   { file: 'ДС_РА08.В.84741-26_ТУ-003.pdf', title: ['Декларация соответствия ТУ 10.61.12-003', 'TU 10.61.12-003 declaration of conformity'] },
+  { file: 'ДС_МУЧКА_РИСОВАЯ_КОРМОВАЯ_ТУ_10_61_40_001_2.pdf', title: ['Декларация соответствия на кормовую рисовую мучку', 'Declaration of conformity for feed-grade rice flour'] },
+  { file: 'Сертификат_ХАССП_Зерновые_решения.pdf', title: ['Сертификат ХАССП ООО «Зерновые решения»', 'HACCP certificate for Zernovye Resheniya LLC'] },
   { file: 'ХАССП.jpg', title: ['Сертификат системы менеджмента ХАССП', 'HACCP management system certificate'] },
 ];
 
